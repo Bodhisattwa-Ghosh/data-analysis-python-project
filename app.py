@@ -150,12 +150,13 @@ class FinanceApp:
         self.draw_line_chart(self.month_canvas, month_data, "Totals by Month")
 
     def draw_bar_chart(self, canvas: tk.Canvas, data, title: str) -> None:
+        canvas.update_idletasks()
         canvas.delete("all")
-        width, height = int(canvas["width"]), int(canvas["height"])
+        width = max(canvas.winfo_width(), int(canvas["width"]), 200)
+        height = max(canvas.winfo_height(), int(canvas["height"]), 160)
         margin = 30
-        title_y = 16
 
-        canvas.create_text(width // 2, title_y, text=title, font=("Segoe UI", 10, "bold"))
+        canvas.create_text(width // 2, 16, text=title, font=("Segoe UI", 10, "bold"))
 
         if not data:
             canvas.create_text(width // 2, height // 2, text="No data", fill="#666")
@@ -166,6 +167,10 @@ class FinanceApp:
         bar_area_height = height - margin * 2
         bar_area_width = width - margin * 2
         bar_width = bar_area_width / max(len(values), 1)
+
+        # axes
+        canvas.create_line(margin, margin, margin, height - margin, fill="#444")
+        canvas.create_line(margin, height - margin, width - margin, height - margin, fill="#444")
 
         for idx, (label, total) in enumerate(data):
             x0 = margin + idx * bar_width + 6
@@ -178,12 +183,13 @@ class FinanceApp:
             canvas.create_text((x0 + x1) / 2, height - margin + 12, text=label[:10], font=("Segoe UI", 8), angle=0)
 
     def draw_line_chart(self, canvas: tk.Canvas, data, title: str) -> None:
+        canvas.update_idletasks()
         canvas.delete("all")
-        width, height = int(canvas["width"]), int(canvas["height"])
+        width = max(canvas.winfo_width(), int(canvas["width"]), 200)
+        height = max(canvas.winfo_height(), int(canvas["height"]), 160)
         margin = 30
-        title_y = 16
 
-        canvas.create_text(width // 2, title_y, text=title, font=("Segoe UI", 10, "bold"))
+        canvas.create_text(width // 2, 16, text=title, font=("Segoe UI", 10, "bold"))
 
         if not data:
             canvas.create_text(width // 2, height // 2, text="No data", fill="#666")
