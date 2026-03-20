@@ -153,8 +153,8 @@ class FinanceApp:
         canvas.update_idletasks()
         canvas.delete("all")
         width = max(canvas.winfo_width(), int(canvas["width"]), 200)
-        height = max(canvas.winfo_height(), int(canvas["height"]), 160)
-        margin = 30
+        height = max(canvas.winfo_height(), int(canvas["height"]), 180)
+        margin = 36
 
         canvas.create_text(width // 2, 16, text=title, font=("Segoe UI", 10, "bold"))
 
@@ -180,19 +180,19 @@ class FinanceApp:
             y1 = height - margin
             canvas.create_rectangle(x0, y0, x1, y1, fill="#4e79a7", outline="#3d5f86")
             canvas.create_text((x0 + x1) / 2, y0 - 10, text=f"{total:.0f}", font=("Segoe UI", 8))
-            label_text = label[:12]
-            if bar_width < 40:
-                # Rotate labels when bars are narrow to avoid overlap
-                canvas.create_text(
-                    (x0 + x1) / 2,
-                    height - margin + 18,
-                    text=label_text,
-                    font=("Segoe UI", 8),
-                    angle=45,
-                    anchor="w",
-                )
-            else:
-                canvas.create_text((x0 + x1) / 2, height - margin + 12, text=label_text, font=("Segoe UI", 8))
+            label_text = (label[:12] + "…") if len(label) > 12 else label
+            narrow = bar_width < 55
+            angle = 55 if narrow else 0
+            label_y = height - margin + 14 + (idx % 2) * (8 if narrow else 0)
+            anchor = "w" if narrow else "center"
+            canvas.create_text(
+                (x0 + x1) / 2,
+                label_y,
+                text=label_text,
+                font=("Segoe UI", 8),
+                angle=angle,
+                anchor=anchor,
+            )
 
     def draw_line_chart(self, canvas: tk.Canvas, data, title: str) -> None:
         canvas.update_idletasks()
