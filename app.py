@@ -180,7 +180,19 @@ class FinanceApp:
             y1 = height - margin
             canvas.create_rectangle(x0, y0, x1, y1, fill="#4e79a7", outline="#3d5f86")
             canvas.create_text((x0 + x1) / 2, y0 - 10, text=f"{total:.0f}", font=("Segoe UI", 8))
-            canvas.create_text((x0 + x1) / 2, height - margin + 12, text=label[:10], font=("Segoe UI", 8), angle=0)
+            label_text = label[:12]
+            if bar_width < 40:
+                # Rotate labels when bars are narrow to avoid overlap
+                canvas.create_text(
+                    (x0 + x1) / 2,
+                    height - margin + 18,
+                    text=label_text,
+                    font=("Segoe UI", 8),
+                    angle=45,
+                    anchor="w",
+                )
+            else:
+                canvas.create_text((x0 + x1) / 2, height - margin + 12, text=label_text, font=("Segoe UI", 8))
 
     def draw_line_chart(self, canvas: tk.Canvas, data, title: str) -> None:
         canvas.update_idletasks()
