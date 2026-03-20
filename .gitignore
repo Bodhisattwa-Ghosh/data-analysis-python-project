@@ -1,0 +1,17 @@
+# Bytecode / cache
+__pycache__/
+*.pyc
+
+# Local database
+data/
+
+# Python binaries / installers
+python-installer.exe
+python-embed.zip
+python-embed/
+get-pip.py
+
+# Virtual environments
+.venv/
+env/
+venv/
